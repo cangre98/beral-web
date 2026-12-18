@@ -17,6 +17,8 @@ Un solo dominio, **beraltech.com**, con dos divisiones:
 ├── 404.html              ← página de error
 ├── robots.txt            ← permisos para Google
 ├── sitemap.xml           ← mapa del sitio para Google
+├── CNAME                 ← dominio para GitHub Pages
+├── .nojekyll             ← publica los archivos tal cual, sin procesarlos
 └── assets/
     ├── css/base.css      ← estilos compartidos (botones, menú, formularios, footer)
     ├── css/portal.css    ← estilos del portal
@@ -30,10 +32,14 @@ Es HTML, CSS y JavaScript puros: no requiere instalar nada ni base de datos.
 
 ## Cómo se publica
 
-El sitio vive en un repositorio de GitHub conectado al **Static Hosting de Porkbun**
-(función *GitHub Connect*). Cada cambio que se sube a la rama `main` se publica solo en
-beraltech.com, normalmente en un par de minutos. Porkbun exige que los archivos estén en
-la raíz del repositorio, como están aquí.
+El sitio se publica gratis con **GitHub Pages** desde el repositorio
+[`cangre98/beral-web`](https://github.com/cangre98/beral-web) (rama `main`, carpeta raíz).
+Cada cambio que se sube a `main` queda en línea en beraltech.com en uno o dos minutos.
+
+- El archivo `CNAME` le dice a GitHub que el dominio es `beraltech.com`: no lo borres.
+- El dominio sigue registrado en **Porkbun**; allí están los registros DNS que apuntan a
+  GitHub (cuatro registros `A` a `185.199.108-111.153` y `www` como `CNAME` a
+  `cangre98.github.io`). El certificado HTTPS lo emite GitHub automáticamente.
 
 Para hacer un cambio:
 
